@@ -1,11 +1,17 @@
 package com.dao;
 
+import java.util.List;
+
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
+import org.hibernate.query.criteria.HibernateCriteriaBuilder;
 
 import com.entity.Employee;
+import com.mysql.cj.Query;
+
+import jakarta.persistence.criteria.Root;
 
 public class EmployeeDao {
 
@@ -106,4 +112,33 @@ public class EmployeeDao {
     		tr.commit();
     		ss.close();
         }
+        
+        
+        
+        
+//        public void GetAllRecord() {
+//        	Configuration cfg = new Configuration();
+//    		cfg.configure("hibernate.cfg.xml");
+//    		cfg.addAnnotatedClass(Employee.class);
+//
+//    		SessionFactory sf = cfg.buildSessionFactory();
+//    		Session ss = sf.openSession();
+//    		Transaction tr = ss.beginTransaction();
+//    		
+//    		HibernateCriteriaBuilder hcb=ss.getCriteriaBuilder();
+//    		JpaCriteriaBuilder <Employee> cq = hcb.createQuery(Employee.class);
+//    		Root<Employee> s = cq.from(Employee.class);
+//    		cq.select(e);
+//    		
+//    		
+//    		Query<Employee>  query = ss.creareQuery(cq);
+//    		List<Employee> list = query.list();
+//    		
+//    		for(Employee employee : list) {
+//    			System.out.println(employee);
+//    		}
+//    		tr.commit();
+//    		ss.close();
+//        	
+//        }
 }
